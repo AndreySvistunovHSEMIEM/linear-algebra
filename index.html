@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="План по линейной алгебре на 11 недель по материалам MIT. Лекции Гилберта Стрэнга, листки с задачами, практика в NumPy и самопроверка.">
+<title>Линейная алгебра · 11 недель со Стрэнгом</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162f35;--teal:#076556;--accent:#a54820;--line:#d7ddd6;--dim:#50646a}
+body{margin:0;background:#f6f6f0;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{color:#f8fbef;background:#103c3b}
+.top,.wrap{max-width:1210px;margin:auto;padding:28px 34px;display:grid;gap:36px}
+.top{grid-template-columns:1fr 235px;align-items:center}
+header .eyebrow{color:#9fe1c1}
+.eyebrow{font-size:12px;letter-spacing:1.6px;font-weight:700;text-transform:uppercase;color:var(--teal)}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.1;margin:7px 0 10px;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,54px)}
+h2{font-size:clamp(31px,4vw,42px)}
+h3{font-size:18px;margin:0;line-height:1.35}
+.sub{font-size:15px;color:#d5e6db}
+.counter{font-size:17px;font-weight:600}
+progress{display:block;width:100%;height:8px;appearance:none;border:0;background:#36615c;border-radius:6px;overflow:hidden;margin:9px 0}
+progress::-webkit-progress-bar{background:#36615c}
+progress::-webkit-progress-value{background:#adf2b7;border-radius:6px}
+progress::-moz-progress-bar{background:#adf2b7}
+#save{font-size:12px;color:#c9e1d8}
+.wrap{grid-template-columns:246px minmax(0,1fr);align-items:start}
+aside{font-size:14px}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover,summary:hover{color:var(--accent)}
+aside label{font-size:13px;color:var(--dim)}
+input[type=date]{display:block;font:inherit;color:var(--ink);padding:6px 9px;border-radius:6px;border:1px solid #a4b5ae;margin:4px 0 18px;background:white;max-width:100%}
+nav{display:grid;gap:3px}
+nav a{display:flex;align-items:baseline;gap:10px;line-height:1.35;padding:9px 10px;text-decoration:none;color:var(--ink);border-radius:7px}
+nav a b{font:13px ui-monospace,monospace;color:var(--teal)}
+nav small{margin-left:auto;font-size:11px;color:var(--dim);white-space:nowrap}
+nav [aria-current]{background:#d9eae0;color:#004c41;font-weight:600}
+summary{color:var(--teal);cursor:pointer;font-weight:500;font-size:14px;width:fit-content}
+aside details{border-top:1px solid var(--line);margin-top:18px;padding:14px 6px;color:var(--dim)}
+aside details a{display:block;margin:9px 0}
+main{min-width:0}
+.lead{font-size:16px;margin:10px 0 22px;max-width:80ch}
+article{display:grid;grid-template-columns:115px minmax(0,1fr) 67px;gap:18px;border-bottom:1px solid var(--line);padding:21px 18px;background:#fff}
+article:first-of-type{border-radius:12px 12px 0 0;border-top:3px solid var(--teal)}
+article:last-child{border-radius:0 0 12px 12px}
+article:has(input:checked){background:#edf5ed}
+article:has(input:checked) h3:after{content:"  ✓";color:var(--teal)}
+.dat{font-size:14px}
+time{font-size:13px;color:var(--dim);display:block}
+.matrix{display:flex;align-items:center;gap:12px;margin:-5px 0 20px;color:var(--teal);font-size:14px;font-weight:600}
+.matrix i{font:italic 21px Georgia,serif}
+.matrix [role=math]{font:16px/1.2 ui-monospace,monospace;word-spacing:4px;padding:0 11px;border-inline:1.5px solid;border-radius:9px}
+.task p{margin:7px 0 11px;overflow-wrap:anywhere}
+.refs{display:flex;gap:5px 18px;flex-wrap:wrap;font-size:14px;font-weight:550;margin:10px 0}
+.task details{margin-top:8px}
+.task details p{margin-bottom:0;font-size:15px;background:#f6f6ef;padding:10px 13px;border-left:2px solid #d59b61}
+article label{display:flex;align-items:center;flex-direction:column;cursor:pointer;color:var(--dim);font-size:13px;gap:4px;align-self:start}
+input[type=checkbox]{width:23px;height:23px;margin:0;accent-color:var(--teal);cursor:pointer}
+.rest{color:var(--dim);padding-top:10px;padding-bottom:10px;background:transparent;font-size:14px;align-items:center}
+.foot{display:flex;justify-content:space-between;gap:14px;font-size:15px;font-weight:600;margin:22px 0}
+.sources{border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--dim)}
+.sources a{display:inline-block;margin:4px 16px 4px 0}
+@media(max-width:930px){
+.wrap{grid-template-columns:1fr;gap:16px;padding:20px}
+.top{padding:23px 20px}
+aside label,aside input[type=date]{display:inline-block;margin:0 6px 0 0}
+nav{grid-template-columns:repeat(11,1fr);margin:14px 0 0;gap:2px}
+nav a{padding:10px 0;justify-content:center}
+nav span,nav small{display:none}
+aside details{padding:7px 0 0;margin-top:7px;border:0}}
+@media(max-width:640px){
+.top{grid-template-columns:1fr;gap:17px}
+.wrap{padding:15px}
+.eyebrow{font-size:11px;letter-spacing:.9px}
+.counter{font-size:14px}
+#save{font-size:11px}
+article{grid-template-columns:1fr auto;gap:7px;padding:15px}
+.task{grid-area:2/1/3/-1}
+.dat{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap}
+article label{grid-area:1/2;flex-direction:row-reverse;gap:7px}
+.rest .dat{grid-column:1}
+.rest div+div{grid-column:2}
+nav a b{font-size:12px}
+h3{font-size:17px}}
+@media print{
+aside,.foot,#save,header .counter,progress,.sources{display:none}
+header,body,article{color:#000!important;background:white!important}
+.top,.wrap{display:block;padding:0}
+header .eyebrow,.sub{color:#333}
+h1{font-size:24pt}h2{font-size:20pt}h3{font-size:12pt}
+section[hidden],section{display:block!important;break-before:page}
+section:first-of-type{break-before:auto}
+article{break-inside:avoid;grid-template-columns:95px 1fr 48px;gap:8px;padding:9px 0}
+article label,.dat,time,.refs,.task p,.lead{font-size:10pt;line-height:1.25;margin:4px 0}
+.task details{display:none}}
+</style>
+<header><div class="top">
+<div><div class="eyebrow">Гилберт Стрэнг · MIT 18.06SC и 18.065</div><h1>Линейная алгебра</h1>
+<div class="sub">11 недель · 8 часов в неделю · от ядра матрицы до внимания в трансформере</div></div>
+<div><div class="counter" aria-live="polite"></div><progress aria-label="Пройдено занятий" max="66" value="0"></progress><div id="save">Отметки сохраняются в этом браузере</div></div>
+</div></header>
+<div class="wrap">
+<aside>
+<label for="start">Старт в понедельник</label><input min="1970-01-05" step="7" id="start" type="date">
+<nav aria-label="Выбор недели"><a href="#w1"><b>01</b><span>Ядро и образ</span><small></small></a>
+<a href="#w2"><b>02</b><span>Проекции и спектр</span><small></small></a>
+<a href="#w3"><b>03</b><span>Как работают матрицы</span><small></small></a>
+<a href="#w4"><b>04</b><span>Собственные числа и кривизна</span><small></small></a>
+<a href="#w5"><b>05</b><span>SVD и сжатие</span><small></small></a>
+<a href="#w6"><b>06</b><span>Проекции и наименьшие квадраты</span><small></small></a>
+<a href="#w7"><b>07</b><span>Вычисления и обновления ранга 1</span><small></small></a>
+<a href="#w8"><b>08</b><span>Производные матриц</span><small></small></a>
+<a href="#w9"><b>09</b><span>Параметры, седло и неравенства</span><small></small></a>
+<a href="#w10"><b>10</b><span>От спектра к шагу обучения</span><small></small></a>
+<a href="#w11"><b>11</b><span>Линейная алгебра в нейросети</span><small></small></a>
+</nav>
+<details><summary>Как заниматься</summary>
+<p>Выбери неделю. На телефоне нажми её номер. Если меняешь дату старта, выбери понедельник. Сдвинутся все даты, отметки останутся.</p>
+<p>В день лекции отведи около 50 минут на видео, 30 на практику и 10 на объяснение по памяти. В другие дни сразу берись за задачу. Номера задач относятся к листку по ссылке.</p>
+<p>Сначала нарисуй или посчитай на бумаге, затем проверь в NumPy. Самопроверка даёт ориентир для основной идеи дня. В среду отдыхай. Если пропустил занятие, продолжи с первого незакрытого пункта.</p>
+</details></aside>
+<main>
+<section id="w1"><div class="eyebrow">Неделя 01 · <span class="range"></span> · MIT 18.06SC</div><h2>Ядро и образ</h2><p class="lead">Объяснить, какие входы склеивает матрица и какие выходы вообще достижимы. Векторы считаем столбцами.</p><p class="matrix"><span>Матрица недели</span><i>A =</i><span role="math" aria-label="Матрица из трёх строк. Один ноль один. Ноль один один. Один один два.">1 0 1<br>0 1 1<br>1 1 2</span></p>
+<article><div class="dat"><b>Понедельник</b><time></time></div>
+<div class="task"><h3>Какие входы дают один выход?</h3><p>Посмотри лекцию про образ и ядро. Выпиши три столбца A и найди зависимость между ними. Для x = (2, 1, −1) посчитай Ax как сумму столбцов с весами. Подбери другой вход с тем же выходом.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/column-space-and-nullspace/">18.06SC · 1.6 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Третий столбец равен сумме первых двух. Ax = (1, 0, 1). Добавление любого кратного (1, 1, −1) к x сохраняет выход. Почему это верно для любого x?</p></details></div>
+<label title="Занятие пройдено"><input id="d0" type="checkbox" aria-label="Готово · Какие входы дают один выход?"><span>90 мин</span></label></article>
+<article><div class="dat"><b>Вторник</b><time></time></div>
+<div class="task"><h3>Все решения Ax = 0</h3><p>Реши систему на бумаге через одну свободную переменную. Опиши весь образ одним уравнением. Проверь, достижимы ли (1, 2, 3) и (1, 2, 4). Затем реши № 6.1. Если застрял на исключении переменных, открой разбор Ax = 0.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/255ec48e518355a8ef94b086e3a5a247_MIT18_06SCF11_Ses1.6prob.pdf">Задачи MIT ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/f4ae8cc2b4f36574983dd4c313f106eb_MIT18_06SCF11_Ses1.6sol.pdf">Решения MIT ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/solving-ax-0-pivot-variables-special-solutions/">Как решать Ax = 0 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Ядро — прямая t(1, 1, −1). Образ — плоскость y₃ = y₁ + y₂. Первый вектор достижим, второй нет. Проверь в NumPy, что A @ [1, 1, -1] даёт ноль.</p></details></div>
+<label title="Занятие пройдено"><input id="d1" type="checkbox" aria-label="Готово · Все решения Ax = 0"><span>90 мин</span></label></article>
+<article class="rest"><div class="dat"><b>Среда</b><time></time></div><div>Выходной</div></article>
+<article><div class="dat"><b>Четверг</b><time></time></div>
+<div class="task"><h3>Базис и размерность</h3><p>После лекции выбери два разных базиса образа A из его столбцов. Вырази вектор (1, 2, 3) в каждом. Объясни, что меняется при смене базиса.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/independence-basis-and-dimension/">18.06SC · 1.9 ↗</a></div>
+<details><summary>Самопроверка</summary><p>В базисе (a₁, a₂) координаты (1, 2), в базисе (a₁, a₃) — (−1, 2). Координаты поменялись, сам вектор остался прежним.</p></details></div>
+<label title="Занятие пройдено"><input id="d3" type="checkbox" aria-label="Готово · Базис и размерность"><span>90 мин</span></label></article>
+<article><div class="dat"><b>Пятница</b><time></time></div>
+<div class="task"><h3>Проверка независимости</h3><p>Реши № 9.1 и 9.2 руками. Затем в NumPy замени в A последний элемент 2 на 3. Предскажи ранг обеих матриц до вызова matrix_rank. Объясни изменение через столбцы.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/562c31026033b44a05491b57834a5a0e_MIT18_06SCF11_Ses1.9prob.pdf">Задачи MIT ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/793cbea8c118cf3b30ba2944a5c61dee_MIT18_06SCF11_Ses1.9sol.pdf">Решения MIT ↗</a></div>
+<details><summary>Самопроверка</summary><p>Ранг исходной матрицы 2, изменённой 3. Новый третий столбец уже не лежит в плоскости первых двух.</p></details></div>
+<label title="Занятие пройдено"><input id="d4" type="checkbox" aria-label="Готово · Проверка независимости"><span>60 мин</span></label></article>
+<article><div class="dat"><b>Суббота</b><time></time></div>
+<div class="task"><h3>Четыре подпространства</h3><p>Посмотри лекцию и реши № 10.1. Для B = [[1, 0, 1], [0, 1, 1]] нарисуй отдельно входное и выходное пространства. Найди образы и ядра B и Bᵀ. Подпиши размеры, затем проверь их кодом.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/the-four-fundamental-subspaces/">18.06SC · 1.10 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/1036f9ef2f53425811d3ab8176b4b4d7_MIT18_06SCF11_Ses1.10prob.pdf">Задачи MIT ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/68f4777bbcac272c9184347a9849333a_MIT18_06SCF11_Ses1.10sol.pdf">Решения MIT ↗</a></div>
+<details><summary>Самопроверка</summary><p>У B образ равен ℝ², ядро порождено (1, 1, −1). У Bᵀ образ — плоскость в ℝ³, ортогональная этому вектору, ядро нулевое. Размерности 2 + 1 = 3 и 2 + 0 = 2.</p></details></div>
+<label title="Занятие пройдено"><input id="d5" type="checkbox" aria-label="Готово · Четыре подпространства"><span>120 мин</span></label></article>
+<article><div class="dat"><b>Воскресенье</b><time></time></div>
+<div class="task"><h3>Самостоятельная работа</h3><p>Без записей разбери C = [[1, 2, 3], [2, 4, 6]]. Найди ранг и по базису ядра и образа. Запиши, как понять по b, существует ли решение Cx = b. В конце назови одну ошибку недели.</p>
+
+<details><summary>Самопроверка</summary><p>Ранг 1. Базис образа — (1, 2). Базис ядра можно взять (−2, 1, 0) и (−3, 0, 1). Решение есть тогда и только тогда, когда b₂ = 2b₁.</p></details></div>
+<label title="Занятие пройдено"><input id="d6" type="checkbox" aria-label="Готово · Самостоятельная работа"><span>30 мин</span></label></article>
+</section>
+<section id="w2"><div class="eyebrow">Неделя 02 · <span class="range"></span> · MIT 18.06SC</div><h2>Проекции и спектр</h2><p class="lead">Увидеть, как одна матрица может сохранять одни направления и полностью стирать другие. Связать это с собственными векторами.</p>
+<article><div class="dat"><b>Понедельник</b><time></time></div>
+<div class="task"><h3>Сколько вектора лежит вдоль прямой?</h3><p>Посмотри лекцию. Нарисуй a = (1, 2) и b = (3, 1). Выведи коэффициент t из aᵀ(b − ta) = 0. Получи матрицу проекции P на прямую вдоль a.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/projections-onto-subspaces/">18.06SC · 2.2 ↗</a></div>
+<details><summary>Самопроверка</summary><p>t = 1, проекция (1, 2), остаток (2, −1). P = aaᵀ/(aᵀa). Проверь, что остаток перпендикулярен a.</p></details></div>
+<label title="Занятие пройдено"><input id="d7" type="checkbox" aria-label="Готово · Сколько вектора лежит вдоль прямой?"><span>90 мин</span></label></article>
+<article><div class="dat"><b>Вторник</b><time></time></div>
+<div class="task"><h3>Что делает I − P?</h3><p>Реши № 15.1 и 15.2. В NumPy собери вчерашнюю P. Проверь P² = P, Pᵀ = P и P(I − P) = 0 через allclose. Придумай вектор, который обнуляет каждая из двух проекций.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/0f9710135b3fbcb08477ed8534c07229_MIT18_06SCF11_Ses2.2prob.pdf">Задачи MIT ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/6b76996d7b439496fa84345340096418_MIT18_06SCF11_Ses2.2sol.pdf">Решения MIT ↗</a></div>
+<details><summary>Самопроверка</summary><p>P стирает ортогональное прямой направление, I − P стирает саму прямую. Равенство P² = P означает, что повторное проецирование ничего не меняет.</p></details></div>
+<label title="Занятие пройдено"><input id="d8" type="checkbox" aria-label="Готово · Что делает I − P?"><span>90 мин</span></label></article>
+<article class="rest"><div class="dat"><b>Среда</b><time></time></div><div>Выходной</div></article>
+<article><div class="dat"><b>Четверг</b><time></time></div>
+<div class="task"><h3>Собственные направления</h3><p>Посмотри лекцию. Для M = [[2, 1], [1, 2]] умножь M на (1, 1) и (1, −1). Нарисуй результат. Затем проверь собственные числа через det(M − λI).</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/eigenvalues-and-eigenvectors/">18.06SC · 2.8 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Вдоль (1, 1) растяжение в 3 раза, вдоль (1, −1) множитель 1. Оба направления сохраняются.</p></details></div>
+<label title="Занятие пройдено"><input id="d10" type="checkbox" aria-label="Готово · Собственные направления"><span>90 мин</span></label></article>
+<article><div class="dat"><b>Пятница</b><time></time></div>
+<div class="task"><h3>Что говорит спектр?</h3><p>Реши № 21.2. Для вчерашней матрицы собери из нормированных собственных векторов Q и восстанови M = QΛQᵀ. Сравни с numpy.linalg.eigh.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/45bdf363c6f1a564a61fdf61aa86748c_MIT18_06SCF11_Ses2.8prob.pdf">Задачи MIT ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/a5b090d92c330788febc5b2092906af9_MIT18_06SCF11_Ses2.8sol.pdf">Решения MIT ↗</a></div>
+<details><summary>Самопроверка</summary><p>Столбцы Q могут отличаться порядком и знаком. Согласуй порядок с Λ. Восстановленная матрица должна совпасть с M.</p></details></div>
+<label title="Занятие пройдено"><input id="d11" type="checkbox" aria-label="Готово · Что говорит спектр?"><span>60 мин</span></label></article>
+<article><div class="dat"><b>Суббота</b><time></time></div>
+<div class="task"><h3>Проектор как линейный слой</h3><p>Свяжи обе темы. Для P из понедельника найди собственные направления геометрически. Построй T = I − 0,4P. В NumPy примени T к b пять раз и сравни с результатом по формуле через P и I − P.</p>
+
+<details><summary>Самопроверка</summary><p>На прямой T умножает на 0,6, поперёк неё на 1. Поэтому T⁵b = 0,6⁵ Pb + (I − P)b. Это пригодится для разбора памяти Gated DeltaNet.</p></details></div>
+<label title="Занятие пройдено"><input id="d12" type="checkbox" aria-label="Готово · Проектор как линейный слой"><span>120 мин</span></label></article>
+<article><div class="dat"><b>Воскресенье</b><time></time></div>
+<div class="task"><h3>Контроль перед 18.065</h3><p>Возьми P = ½[[1, 1], [1, 1]]. За 20 минут найди ядро, образ, ранг и спектр. Нарисуй, куда перейдёт (3, 1). За оставшееся время объясни, почему P не имеет обратной.</p>
+
+<details><summary>Самопроверка</summary><p>Образ вдоль (1, 1), ядро вдоль (1, −1), ранг 1, собственные числа 1 и 0. Результат (2, 2). Разные входы имеют один выход, обратного отображения нет.</p></details></div>
+<label title="Занятие пройдено"><input id="d13" type="checkbox" aria-label="Готово · Контроль перед 18.065"><span>30 мин</span></label></article>
+</section>
+<section id="w3"><div class="eyebrow">Неделя 03 · <span class="range"></span> · MIT 18.065</div><h2>Как работают матрицы</h2><p class="lead">Переключаться между тремя представлениями произведения — комбинацией столбцов, композицией отображений и суммой внешних произведений.</p>
+<article><div class="dat"><b>Понедельник</b><time></time></div>
+<div class="task"><h3>Столбцы задают все возможные ответы</h3><p>Посмотри лекцию 1. Для матрицы B размера 4×6 ранга 3 скажи, сколько направлений она стирает и может ли получить любой вектор из ℝ⁴. Реши № 1 на стр. 3.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-1-the-column-space-of-a-contains-all-vectors-ax/">18.065 · Лекция 1 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=3">Листок · стр. 3 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Размерность ядра 6 − 3 = 3, образ трёхмерен внутри ℝ⁴. На выходе одно независимое ограничение.</p></details></div>
+<label title="Занятие пройдено"><input id="d14" type="checkbox" aria-label="Готово · Столбцы задают все возможные ответы"><span>90 мин</span></label></article>
+<article><div class="dat"><b>Вторник</b><time></time></div>
+<div class="task"><h3>Почему линейный слой теряет информацию</h3><p>Реши № 4 и 9 на стр. 3. Построй матрицу из единиц 3×3 и найди два независимых направления ядра без программы. Какова минимальная размерность ядра у линейной проекции 1024 → 256?</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=3">Листок · стр. 3 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Для матрицы из единиц подходят (1, −1, 0) и (0, 1, −1). Ранг проекции не превышает 256. Минимальная размерность ядра равна 1024 − 256 = 768.</p></details></div>
+<label title="Занятие пройдено"><input id="d15" type="checkbox" aria-label="Готово · Почему линейный слой теряет информацию"><span>90 мин</span></label></article>
+<article class="rest"><div class="dat"><b>Среда</b><time></time></div><div>Выходной</div></article>
+<article><div class="dat"><b>Четверг</b><time></time></div>
+<div class="task"><h3>Внешнее произведение</h3><p>Посмотри лекцию 2. Реши № 2 на стр. 4. Для u = (1, 2, 3) и v = (1, −1) выпиши uvᵀ и опиши, что оно делает с произвольным вектором x из ℝ².</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-2-multiplying-and-factoring-matrices/">18.065 · Лекция 2 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=4">Листок · стр. 4 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Результат равен u(vᵀx) и всегда лежит на одной прямой. Матрица размера 3×2 имеет ранг 1.</p></details></div>
+<label title="Занятие пройдено"><input id="d17" type="checkbox" aria-label="Готово · Внешнее произведение"><span>90 мин</span></label></article>
+<article><div class="dat"><b>Пятница</b><time></time></div>
+<div class="task"><h3>Матричное умножение из частей</h3><p>Реши № 6 на стр. 4. Возьми A размера 4×3 и B размера 3×5. В NumPy восстанови A @ B суммой трёх outer по столбцам A и строкам B. Подтверди равенство через allclose.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=4">Листок · стр. 4 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Каждое слагаемое размера 4×5 и ранга не выше 1. Ранг суммы не больше 3.</p></details></div>
+<label title="Занятие пройдено"><input id="d18" type="checkbox" aria-label="Готово · Матричное умножение из частей"><span>60 мин</span></label></article>
+<article><div class="dat"><b>Суббота</b><time></time></div>
+<div class="task"><h3>Ортогональные столбцы</h3><p>Посмотри лекцию 3. Реши № 2 и 4 на стр. 5. Возьми матрицу Q из первых двух столбцов единичной матрицы 3×3. Сравни QᵀQ и QQᵀ. Нарисуй результат применения QQᵀ к (2, 1, 3).</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-3-orthonormal-columns-in-q-give-q2019q-i/">18.065 · Лекция 3 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=5">Листок · стр. 5 ↗</a></div>
+<details><summary>Самопроверка</summary><p>QᵀQ = I₂. QQᵀ — проектор на плоскость xy, поэтому (2, 1, 3) переходит в (2, 1, 0).</p></details></div>
+<label title="Занятие пройдено"><input id="d19" type="checkbox" aria-label="Готово · Ортогональные столбцы"><span>120 мин</span></label></article>
+<article><div class="dat"><b>Воскресенье</b><time></time></div>
+<div class="task"><h3>Первый разбор MLA</h3><p>Для c из ℝ², q из ℝ³ и W размера 3×2 докажи qᵀ(Wc) = (Wᵀq)ᵀc. Подпиши размеры и объясни, что можно вычислить один раз для тысячи разных c при фиксированном q.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2405.04434#page=7">DeepSeek-V2 · §2.1.2 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Вместо восстановления каждого ключа можно один раз получить Wᵀq и сравнивать с кодами c. Тождество относится к линейной части оценки внимания.</p></details></div>
+<label title="Занятие пройдено"><input id="d20" type="checkbox" aria-label="Готово · Первый разбор MLA"><span>30 мин</span></label></article>
+</section>
+<section id="w4"><div class="eyebrow">Неделя 04 · <span class="range"></span> · MIT 18.065</div><h2>Собственные числа и кривизна</h2><p class="lead">Связать спектр симметричной матрицы с геометрией функции xᵀSx. Научиться отличать плоское направление от направления отрицательной кривизны.</p>
+<article><div class="dat"><b>Понедельник</b><time></time></div>
+<div class="task"><h3>Как меняется спектр обратной матрицы</h3><p>Посмотри лекцию 4. Реши № 2 на стр. 6. Выведи связь собственных чисел A и A⁻¹ прямо из Av = λv, без вычисления определителя A⁻¹.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-4-eigenvalues-and-eigenvectors/">18.065 · Лекция 4 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=6">Листок · стр. 6 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Для обратимой A собственные векторы сохраняются, а множитель становится 1/λ. Убедись, что λ не равен нулю.</p></details></div>
+<label title="Занятие пройдено"><input id="d21" type="checkbox" aria-label="Готово · Как меняется спектр обратной матрицы"><span>90 мин</span></label></article>
+<article><div class="dat"><b>Вторник</b><time></time></div>
+<div class="task"><h3>Диагонализация руками</h3><p>Реши № 11 и первую матрицу из № 15 на стр. 6. Вычисли её куб через диагонализацию и проверь через matrix_power. Приведи пример, где A и Aᵀ имеют разные собственные направления.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=6">Листок · стр. 6 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Для [[1, 2], [0, 3]] куб равен [[1, 26], [0, 27]]. Вектор (1, 0) собственный для A, но для Aᵀ его направление меняется.</p></details></div>
+<label title="Занятие пройдено"><input id="d22" type="checkbox" aria-label="Готово · Диагонализация руками"><span>90 мин</span></label></article>
+<article class="rest"><div class="dat"><b>Среда</b><time></time></div><div>Выходной</div></article>
+<article><div class="dat"><b>Четверг</b><time></time></div>
+<div class="task"><h3>Когда квадратичная форма положительна?</h3><p>Посмотри лекцию 5. Возьми первую матрицу из № 3 на стр. 7. В выражении xᵀSx выдели полный квадрат. Разбери b = 2, 3 и 4.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-5-positive-definite-and-semidefinite-matrices/">18.065 · Лекция 5 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=7">Листок · стр. 7 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Для S = [[1, b], [b, 9]] получаем (x₁ + bx₂)² + (9 − b²)x₂². При b = 2 форма положительно определена, при 3 вырождена, при 4 принимает оба знака.</p></details></div>
+<label title="Занятие пройдено"><input id="d24" type="checkbox" aria-label="Готово · Когда квадратичная форма положительна?"><span>90 мин</span></label></article>
+<article><div class="dat"><b>Пятница</b><time></time></div>
+<div class="task"><h3>Грамова матрица</h3><p>Для произвольной A докажи xᵀAᵀAx ≥ 0. Сформулируй, когда получается строгое неравенство для любого ненулевого x. Реши № 14 на стр. 7 в части ранга и спектра.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=7">Листок · стр. 7 ↗</a></div>
+<details><summary>Самопроверка</summary><p>xᵀAᵀAx = ‖Ax‖². Строгая положительность равносильна нулевому ядру A. Для № 14 ненулевое собственное число равно 24.</p></details></div>
+<label title="Занятие пройдено"><input id="d25" type="checkbox" aria-label="Готово · Грамова матрица"><span>60 мин</span></label></article>
+<article><div class="dat"><b>Суббота</b><time></time></div>
+<div class="task"><h3>Три поверхности потерь</h3><p>На сетке от −2 до 2 изобрази линии уровня f(x) = xᵀSx для S = diag(4, 1), diag(4, 0), diag(4, −1). Наложи собственные направления. Поверни оси на 30° с помощью RSRᵀ и повтори.</p>
+
+<details><summary>Самопроверка</summary><p>Сначала получаются эллипсы, затем параллельные прямые для положительного уровня, затем гиперболы. Ортогональное подобие меняет ориентацию и сохраняет спектр.</p></details></div>
+<label title="Занятие пройдено"><input id="d26" type="checkbox" aria-label="Готово · Три поверхности потерь"><span>120 мин</span></label></article>
+<article><div class="dat"><b>Воскресенье</b><time></time></div>
+<div class="task"><h3>Контроль по спектру</h3><p>Для S = [[2, −2], [−2, 2]] найди минимум xᵀSx на единичной окружности, все направления минимума и максимум. Объясни результат без дифференцирования.</p>
+
+<details><summary>Самопроверка</summary><p>Выражение равно 2(x₁ − x₂)². Минимум 0 вдоль (1, 1), максимум 4 вдоль (1, −1). На окружности возьми единичные векторы обоих знаков.</p></details></div>
+<label title="Занятие пройдено"><input id="d27" type="checkbox" aria-label="Готово · Контроль по спектру"><span>30 мин</span></label></article>
+</section>
+<section id="w5"><div class="eyebrow">Неделя 05 · <span class="range"></span> · MIT 18.065</div><h2>SVD и сжатие</h2><p class="lead">Понимать действие прямоугольной матрицы через её сингулярные направления. Научиться заранее оценивать ошибку сжатия.</p>
+<article><div class="dat"><b>Понедельник</b><time></time></div>
+<div class="task"><h3>Как матрица растягивает пространство</h3><p>Посмотри лекцию 6. Для A = [[3, 0], [0, 1], [0, 0]] найди тонкую SVD. Подпиши размеры U, Σ, Vᵀ. Изобрази образ единичной окружности. Реши № 1 на стр. 8.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/">18.065 · Лекция 6 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=8">Листок · стр. 8 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Размеры 3×2, 2×2, 2×2. Образ — эллипс в плоскости xy с полуосями 3 и 1.</p></details></div>
+<label title="Занятие пройдено"><input id="d28" type="checkbox" aria-label="Готово · Как матрица растягивает пространство"><span>90 мин</span></label></article>
+<article><div class="dat"><b>Вторник</b><time></time></div>
+<div class="task"><h3>SVD без готовой функции</h3><p>Реши № 6 на стр. 8. Найди собственные пары AᵀA, затем получи левые векторы из Avᵢ/σᵢ. Проверь восстановление через numpy.linalg.svd с full_matrices=False.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=8">Листок · стр. 8 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Квадраты сингулярных чисел равны 45 и 5. Сравни UΣVᵀ с исходной A. Знаки пар векторов могут различаться.</p></details></div>
+<label title="Занятие пройдено"><input id="d29" type="checkbox" aria-label="Готово · SVD без готовой функции"><span>90 мин</span></label></article>
+<article class="rest"><div class="dat"><b>Среда</b><time></time></div><div>Выходной</div></article>
+<article><div class="dat"><b>Четверг</b><time></time></div>
+<div class="task"><h3>Лучшее приближение ранга k</h3><p>Посмотри лекцию 7. На стр. 9 построй приближения ранга 1 для первых двух матриц. Для diag(3, 2, 1) посчитай обе нормы ошибки и объясни, куда исчезли два направления.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-7-eckart-young-the-closest-rank-k-matrix-to-a/">18.065 · Лекция 7 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=9">Листок · стр. 9 ↗</a></div>
+<details><summary>Самопроверка</summary><p>После сохранения первого направления спектральная ошибка равна 2, ошибка Фробениуса — √5. Нормы измеряют разные свойства остатка.</p></details></div>
+<label title="Занятие пройдено"><input id="d31" type="checkbox" aria-label="Готово · Лучшее приближение ранга k"><span>90 мин</span></label></article>
+<article><div class="dat"><b>Пятница</b><time></time></div>
+<div class="task"><h3>Сжатие весов слоя</h3><p>Сгенерируй в NumPy с seed 7 матрицу W = U @ V + 0,01·E, где U имеет размер 128×8, V — 8×64, E — 128×64. Все элементы U, V и E независимы и стандартно нормальны. Для k = 1, 4, 8, 16 измерь относительную ошибку и число хранимых весов двух факторов.</p>
+
+<details><summary>Самопроверка</summary><p>Если Σ поглощена одним фактором, нужно k(128 + 64) весов. При k = 8 это 1536 вместо 8192. Проверь, где резко уменьшается ошибка и почему.</p></details></div>
+<label title="Занятие пройдено"><input id="d32" type="checkbox" aria-label="Готово · Сжатие весов слоя"><span>60 мин</span></label></article>
+<article><div class="dat"><b>Суббота</b><time></time></div>
+<div class="task"><h3>Какую норму выбрать?</h3><p>Посмотри лекцию 8. На стр. 10 реши № 1, а на стр. 9 — № 10. Для диагональной матрицы с элементами 10, 1 и 0,1 найди нормы самой матрицы и обратной. Проверь численно через numpy.linalg.norm.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-8-norms-of-vectors-and-matrices/">18.065 · Лекция 8 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=10">Листок · стр. 10 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=9">Листок · стр. 9 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Для диагонали 10, 1 и 0,1 спектральные нормы обеих матриц равны 10, нормы Фробениуса равны √101,01. Число обусловленности в норме 2 равно 100.</p></details></div>
+<label title="Занятие пройдено"><input id="d33" type="checkbox" aria-label="Готово · Какую норму выбрать?"><span>120 мин</span></label></article>
+<article><div class="dat"><b>Воскресенье</b><time></time></div>
+<div class="task"><h3>Контроль по сжатию</h3><p>У матрицы 100×60 ненулевые сингулярные числа 8, 4, 2 и 1. Сколько весов нужно для двух факторов ранга 2? Что можно сказать об ошибке и о качестве после такой замены в модели?</p>
+
+<details><summary>Самопроверка</summary><p>Два фактора хранят 320 весов. Оптимальные ошибки — 2 в спектральной норме и √5 по Фробениусу. Падение качества на задачах по этим числам определить нельзя.</p></details></div>
+<label title="Занятие пройдено"><input id="d34" type="checkbox" aria-label="Готово · Контроль по сжатию"><span>30 мин</span></label></article>
+</section>
+<section id="w6"><div class="eyebrow">Неделя 06 · <span class="range"></span> · MIT 18.065</div><h2>Проекции и наименьшие квадраты</h2><p class="lead">Понять МНК как проекцию. Отличать ошибку подгонки от ошибки в найденных коэффициентах.</p>
+<article><div class="dat"><b>Понедельник</b><time></time></div>
+<div class="task"><h3>От перпендикуляра к QR</h3><p>Посмотри лекцию 9. На стр. 11 реши № 8 и 9. Вычти проекцию из второго столбца, нормируй оба столбца и восстанови A = QR.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-9-four-ways-to-solve-least-squares-problems/">18.065 · Лекция 9 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=11">Листок · стр. 11 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Проверь QᵀQ = I и произведение QR. Диагональ R зависит от выбора знаков столбцов Q.</p></details></div>
+<label title="Занятие пройдено"><input id="d35" type="checkbox" aria-label="Готово · От перпендикуляра к QR"><span>90 мин</span></label></article>
+<article><div class="dat"><b>Вторник</b><time></time></div>
+<div class="task"><h3>Почему остаток ортогонален?</h3><p>Выведи Aᵀ(Ax − b) = 0 из ортогональности остатка. Возьми t = (0, 1, 3, 4), b = (0, 8, 8, 20). Для прямой C + Dt выпиши матрицу A и реши № 12 на стр. 12. Сравни решение через QR и lstsq.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=12">Листок · стр. 12 ↗</a></div>
+<details><summary>Самопроверка</summary><p>C = 1, D = 4. Предсказания (1, 5, 13, 17). Сумма квадратов ошибок 44. Проверь, что Aᵀ(b − Ax) ≈ 0.</p></details></div>
+<label title="Занятие пройдено"><input id="d36" type="checkbox" aria-label="Готово · Почему остаток ортогонален?"><span>90 мин</span></label></article>
+<article class="rest"><div class="dat"><b>Среда</b><time></time></div><div>Выходной</div></article>
+<article><div class="dat"><b>Четверг</b><time></time></div>
+<div class="task"><h3>Почти зависимые признаки</h3><p>Посмотри лекцию 10. Реши № 17 на стр. 12. Затем для A = [[1, 1], [1, 1 + ε]] вычисли определитель и объясни, что произойдёт с решением при малом изменении правой части.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-10-survey-of-difficulties-with-ax-b/">18.065 · Лекция 10 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=12">Листок · стр. 12 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Для № 17 проекция постоянна и равна среднему 9. У матрицы det A = ε. Изменение второго элемента b на δ меняет x₂ на δ/ε при ε ≠ 0.</p></details></div>
+<label title="Занятие пройдено"><input id="d38" type="checkbox" aria-label="Готово · Почти зависимые признаки"><span>90 мин</span></label></article>
+<article><div class="dat"><b>Пятница</b><time></time></div>
+<div class="task"><h3>Численный эксперимент</h3><p>Для ε = 10⁻², 10⁻⁴, 10⁻⁶ подставь во вчерашнюю систему b = (2, 2 + ε). Измени b₂ на 10⁻⁶. Сравни решения и невязки в float64. Выведи cond(A) и cond(AᵀA).</p>
+
+<details><summary>Самопроверка</summary><p>При ε = 10⁻⁶ вторая координата меняется примерно на 1, хотя невязка новой системы мала. В точной арифметике κ₂(AᵀA) = κ₂(A)² для полного столбцового ранга.</p></details></div>
+<label title="Занятие пройдено"><input id="d39" type="checkbox" aria-label="Готово · Численный эксперимент"><span>60 мин</span></label></article>
+<article><div class="dat"><b>Суббота</b><time></time></div>
+<div class="task"><h3>Минимальная норма решения</h3><p>Посмотри лекцию 11. Найди все решения x₁ + x₂ = 2, затем выбери самое короткое. Сверь с pinv. На стр. 13 реши № 6 из I.11 и нарисуй единичные шары для ℓ₁, ℓ₂ и ℓ∞.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-11-minimizing-2016x2016-subject-to-ax-b/">18.065 · Лекция 11 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=13">Листок · стр. 13 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Минимальная норма достигается при x = (1, 1). Любое другое решение добавляет ортогональный компонент (t, −t), который увеличивает квадрат нормы на 2t².</p></details></div>
+<label title="Занятие пройдено"><input id="d40" type="checkbox" aria-label="Готово · Минимальная норма решения"><span>120 мин</span></label></article>
+<article><div class="dat"><b>Воскресенье</b><time></time></div>
+<div class="task"><h3>Контроль по МНК</h3><p>Без кода объясни два случая. Столбцы A независимы, но b вне образа. Затем b в образе и ядро ненулевое. Когда решение точное, когда единственное и что выберет A⁺b?</p>
+
+<details><summary>Самопроверка</summary><p>В первом случае единственный минимум МНК имеет ненулевую ошибку. Во втором есть бесконечно много точных решений. A⁺b даёт решение минимальной нормы среди минимизаторов.</p></details></div>
+<label title="Занятие пройдено"><input id="d41" type="checkbox" aria-label="Готово · Контроль по МНК"><span>30 мин</span></label></article>
+</section>
+<section id="w7"><div class="eyebrow">Неделя 07 · <span class="range"></span> · MIT 18.065</div><h2>Вычисления и обновления ранга 1</h2><p class="lead">Разобрать, как алгоритмы используют структуру матриц. Подготовить маленький пример памяти Gated DeltaNet.</p>
+<article><div class="dat"><b>Понедельник</b><time></time></div>
+<div class="task"><h3>Откуда берутся сингулярные числа</h3><p>Посмотри лекцию 12. В № 1 на стр. 14 положи n = 4, выпиши D и оба произведения DDᵀ и DᵀD. Проследи, какая строка и какой столбец отвечают за разницу.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-12-computing-eigenvalues-and-singular-values/">18.065 · Лекция 12 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=14">Листок · стр. 14 ↗</a></div>
+<details><summary>Самопроверка</summary><p>У DDᵀ первая диагональная запись равна 1, у DᵀD последняя равна 1. Остальные диагональные записи равны 2. Сравни спектры обеих матриц.</p></details></div>
+<label title="Занятие пройдено"><input id="d42" type="checkbox" aria-label="Готово · Откуда берутся сингулярные числа"><span>90 мин</span></label></article>
+<article><div class="dat"><b>Вторник</b><time></time></div>
+<div class="task"><h3>Степенной метод</h3><p>Для A = [[2, 1], [1, 2]] начни с (1, 0). Десять раз умножь на A и нормируй. После каждого шага считай xᵀAx при единичной норме x. Повтори из (1, −1) и объясни разницу.</p>
+
+<details><summary>Самопроверка</summary><p>Обычно отношение приближается к 3. Второй старт точно попал в собственное направление с λ = 1. В точной арифметике компонента вдоль главного направления не появится.</p></details></div>
+<label title="Занятие пройдено"><input id="d43" type="checkbox" aria-label="Готово · Степенной метод"><span>90 мин</span></label></article>
+<article class="rest"><div class="dat"><b>Среда</b><time></time></div><div>Выходной</div></article>
+<article><div class="dat"><b>Четверг</b><time></time></div>
+<div class="task"><h3>Случайное умножение матриц</h3><p>Посмотри лекцию 13. Восстанови разложение AB по столбцам и строкам. Пусть у A три столбца. Равновероятно выбери одно из трёх слагаемых. На какое число его умножить, чтобы среднее равнялось AB? Реши № 4 на стр. 15.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-13-randomized-matrix-multiplication/">18.065 · Лекция 13 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=15">Листок · стр. 15 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Нужен множитель 3. У 3I − 11ᵀ в трёх измерениях спектр 0, 3, 3. В общем случае нулевое направление вдоль вектора единиц, остальные множители равны n.</p></details></div>
+<label title="Занятие пройдено"><input id="d45" type="checkbox" aria-label="Готово · Случайное умножение матриц"><span>90 мин</span></label></article>
+<article><div class="dat"><b>Пятница</b><time></time></div>
+<div class="task"><h3>Насколько шумит оценка?</h3><p>Зафиксируй A размера 6×3 и B размера 3×4. Усредни случайные оценки из четверга для N = 1, 10, 100, 1000 независимых выборок. Для каждого объёма сделай 30 повторов и посчитай средний квадрат нормы Фробениуса ошибки.</p>
+
+<details><summary>Самопроверка</summary><p>При независимых выборках ожидаемая квадратичная ошибка среднего убывает как 1/N. Отдельный запуск может нарушать монотонность. Различай ошибку и её квадрат.</p></details></div>
+<label title="Занятие пройдено"><input id="d46" type="checkbox" aria-label="Готово · Насколько шумит оценка?"><span>60 мин</span></label></article>
+<article><div class="dat"><b>Суббота</b><time></time></div>
+<div class="task"><h3>Как меняется память после записи</h3><p>Посмотри лекцию 14 и выпиши (uvᵀ)x без матрицы в скобках. В формуле 10 статьи положи α = β = 1, S = I₂, k = (1, 0), v = (0, 1). Найди новое S и прочитай память запросами (1, 0) и (0, 1). Проверь в NumPy.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-14-low-rank-changes-in-a-and-its-inverse/">18.065 · Лекция 14 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2412.06464#page=4">Gated DeltaNet · формула 10 ↗</a></div>
+<details><summary>Самопроверка</summary><p>S′ = S + (v − Sk)kᵀ. У новой матрицы оба столбца равны (0, 1). Чтение по первому ключу изменилось, по второму сохранилось. Ранг поправки не больше 1.</p></details></div>
+<label title="Занятие пройдено"><input id="d47" type="checkbox" aria-label="Готово · Как меняется память после записи"><span>120 мин</span></label></article>
+<article><div class="dat"><b>Воскресенье</b><time></time></div>
+<div class="task"><h3>Контроль по обновлению</h3><p>Для ΔS = ukᵀ выведи ΔSq и объясни роль угла между единичными k и q. Что изменится при углах 0°, 60°, 90°? Отдельно подумай, что добавляет затухание α.</p>
+
+<details><summary>Самопроверка</summary><p>Поправка равна u, u/2 и 0 соответственно. При α ≠ 1 старая память масштабируется, даже если новый ключ ортогонален запросу.</p></details></div>
+<label title="Занятие пройдено"><input id="d48" type="checkbox" aria-label="Готово · Контроль по обновлению"><span>30 мин</span></label></article>
+</section>
+<section id="w8"><div class="eyebrow">Неделя 08 · <span class="range"></span> · MIT 18.065</div><h2>Производные матриц</h2><p class="lead">Увидеть производную как линейное приближение и научиться проверять её конечными разностями. В этой неделе t — скаляр.</p>
+<article><div class="dat"><b>Понедельник</b><time></time></div>
+<div class="task"><h3>Производная по траектории</h3><p>Посмотри лекцию 15. Реши № 1 на стр. 17. Для u(t) = (cos t, sin t) нарисуй положение и скорость при t = 0 и π/4. Выведи результат из производной uᵀu.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-15-matrices-a-t-depending-on-t-derivative-da-dt/">18.065 · Лекция 15 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=17">Листок · стр. 17 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Из uᵀu = 1 следует 2uᵀu′ = 0. Скорость касается окружности. Тот же аргумент работает в любом числе измерений.</p></details></div>
+<label title="Занятие пройдено"><input id="d49" type="checkbox" aria-label="Готово · Производная по траектории"><span>90 мин</span></label></article>
+<article><div class="dat"><b>Вторник</b><time></time></div>
+<div class="task"><h3>Как меняется обратная матрица</h3><p>Продифференцируй A(t)A(t)⁻¹ = I. Для A(t) = [[2, t], [0, 1]] вычисли производную обратной при t = 0. Сравни с центральной разностью при шагах 10⁻² и 10⁻⁵.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-15-matrices-a-t-depending-on-t-derivative-da-dt/">18.065 · Лекция 15 ↗</a></div>
+<details><summary>Самопроверка</summary><p>(A⁻¹)′ = −A⁻¹A′A⁻¹. В примере единственная ненулевая запись производной стоит в первой строке, втором столбце и равна −1/2.</p></details></div>
+<label title="Занятие пройдено"><input id="d50" type="checkbox" aria-label="Готово · Как меняется обратная матрица"><span>90 мин</span></label></article>
+<article class="rest"><div class="dat"><b>Среда</b><time></time></div><div>Выходной</div></article>
+<article><div class="dat"><b>Четверг</b><time></time></div>
+<div class="task"><h3>Собственные значения зависят от t</h3><p>Посмотри лекцию 16. Выполни № 3а на стр. 18. Для большего собственного числа посчитай производную при t = 0. Уточни, почему здесь можно выбрать нормированные собственные векторы.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-16-derivatives-of-inverse-and-singular-values/">18.065 · Лекция 16 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=18">Листок · стр. 18 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Для матрицы из № 3 получаются 1 + t ± √(1 + (1 + t)²). Производная верхней ветви в нуле равна 1 + 1/√2. Матрица симметрична.</p></details></div>
+<label title="Занятие пройдено"><input id="d52" type="checkbox" aria-label="Готово · Собственные значения зависят от t"><span>90 мин</span></label></article>
+<article><div class="dat"><b>Пятница</b><time></time></div>
+<div class="task"><h3>Проверка градиента</h3><p>Для A(t) из № 3 вычисли центральную разность для λₘₐₓ через eigvalsh при h = 10⁻¹, 10⁻³, 10⁻⁵, 10⁻⁸, 10⁻¹². Сделай таблицу абсолютной ошибки. Повтори в float32.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=18">Листок · стр. 18 ↗</a></div>
+<details><summary>Самопроверка</summary><p>При слишком малом шаге мешает округление близких значений. Точное положение минимума ошибки зависит от реализации и точности.</p></details></div>
+<label title="Занятие пройдено"><input id="d53" type="checkbox" aria-label="Готово · Проверка градиента"><span>60 мин</span></label></article>
+<article><div class="dat"><b>Суббота</b><time></time></div>
+<div class="task"><h3>Как быстро убывает спектр?</h3><p>Посмотри лекцию 17. Сравни сингулярные числа матрицы Гильберта Hᵢⱼ = 1/(i + j − 1), i,j от 1 до 12, и случайной матрицы 12×12. Нормируй каждый спектр на σ₁. Найди минимальный k, сохраняющий 99% суммы σᵢ².</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-17-rapidly-decreasing-singular-values/">18.065 · Лекция 17 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Посчитай накопленную сумму квадратов и раздели на полную. У матрицы Гильберта она быстро насыщается. Это помогает сжатию, но малые сингулярные числа мешают решению обратной задачи.</p></details></div>
+<label title="Занятие пройдено"><input id="d54" type="checkbox" aria-label="Готово · Как быстро убывает спектр?"><span>120 мин</span></label></article>
+<article><div class="dat"><b>Воскресенье</b><time></time></div>
+<div class="task"><h3>Контроль по производным</h3><p>Пусть A(t) = A + tH, x фиксирован. Без конспекта найди производную ½‖A(t)x − b‖² при t = 0. Проверь размерности каждого множителя.</p>
+
+<details><summary>Самопроверка</summary><p>Ответ (Ax − b)ᵀHx — скаляр. Градиент по матрице A равен (Ax − b)xᵀ. Восстанови переход от направленной производной к этой матрице.</p></details></div>
+<label title="Занятие пройдено"><input id="d55" type="checkbox" aria-label="Готово · Контроль по производным"><span>30 мин</span></label></article>
+</section>
+<section id="w9"><div class="eyebrow">Неделя 09 · <span class="range"></span> · MIT 18.065</div><h2>Параметры, седло и неравенства</h2><p class="lead">Отличить число записанных параметров от числа степеней свободы. Научиться читать спектр как ограничение на значения функции.</p>
+<article><div class="dat"><b>Понедельник</b><time></time></div>
+<div class="task"><h3>Сколько стоит низкий ранг?</h3><p>Посмотри лекцию 18. Для W размера 256×128 и ранга 8 посчитай число параметров в W и в паре факторов. Объясни, почему UQ и Q⁻¹V дают ту же матрицу при любой обратимой Q размера 8×8.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-18-counting-parameters-in-svd-lu-qr-saddle-points/">18.065 · Лекция 18 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Полная матрица хранит 32 768 чисел, факторы — 3072. Для точного ранга 8 число степеней свободы 8(256 + 128 − 8) = 3008.</p></details></div>
+<label title="Занятие пройдено"><input id="d56" type="checkbox" aria-label="Готово · Сколько стоит низкий ранг?"><span>90 мин</span></label></article>
+<article><div class="dat"><b>Вторник</b><time></time></div>
+<div class="task"><h3>Отношение Рэлея</h3><p>Реши № 4 на стр. 20. Начни с S = diag(5, 2, −1). Найди минимум отношения xᵀSx/(xᵀx) на плоскости первых двух осей. Сравни с минимумом на всём пространстве.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=20">Листок · стр. 20 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Получаются 2 и −1. В собственном базисе отношение — взвешенное среднее собственных чисел с весами, пропорциональными квадратам координат.</p></details></div>
+<label title="Занятие пройдено"><input id="d57" type="checkbox" aria-label="Готово · Отношение Рэлея"><span>90 мин</span></label></article>
+<article class="rest"><div class="dat"><b>Среда</b><time></time></div><div>Выходной</div></article>
+<article><div class="dat"><b>Четверг</b><time></time></div>
+<div class="task"><h3>Почему градиент может молчать?</h3><p>Посмотри лекцию 19. Для f(x, y) = x² − y² нарисуй уровни, найди градиент и Гессиан в нуле. Покажи два направления, в которых при малом шаге изменение функции имеет разный знак.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-19-saddle-points-continued-maxmin-principle/">18.065 · Лекция 19 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Градиент нулевой, спектр Гессиана 2 и −2. Поведение вдоль осей доказывает наличие седловой точки.</p></details></div>
+<label title="Занятие пройдено"><input id="d59" type="checkbox" aria-label="Готово · Почему градиент может молчать?"><span>90 мин</span></label></article>
+<article><div class="dat"><b>Пятница</b><time></time></div>
+<div class="task"><h3>От скалярного произведения к дисперсии</h3><p>Реши № 8 на стр. 21. Для трёх равновероятных значений 1, 2, 6 проверь обе формулы дисперсии численно. Объясни, как связаны центрирование данных и проектор I − 11ᵀ/n.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=21">Листок · стр. 21 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Среднее 3, дисперсия 14/3. Центрирование вычитает проекцию на направление единиц. Здесь считается дисперсия заданного распределения.</p></details></div>
+<label title="Занятие пройдено"><input id="d60" type="checkbox" aria-label="Готово · От скалярного произведения к дисперсии"><span>60 мин</span></label></article>
+<article><div class="dat"><b>Суббота</b><time></time></div>
+<div class="task"><h3>Оценить величину до вычисления</h3><p>Посмотри лекцию 20. Докажи |qᵀk| ≤ ‖q‖₂‖k‖₂ и оцени диапазон скалярного произведения после нормировки. Затем реши № 12 и проведи эксперимент № 10 на стр. 22 с честной монетой.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-20-definitions-and-inequalities/">18.065 · Лекция 20 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=22">Листок · стр. 22 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Для единичных векторов диапазон [−1, 1]. Для случайной величины E[X²] = Var(X) + E[X]². Стандартное отклонение среднего миллиона независимых бросков равно 0,0005.</p></details></div>
+<label title="Занятие пройдено"><input id="d61" type="checkbox" aria-label="Готово · Оценить величину до вычисления"><span>120 мин</span></label></article>
+<article><div class="dat"><b>Воскресенье</b><time></time></div>
+<div class="task"><h3>Контроль по рангу</h3><p>Два линейных слоя без смещения переводят 512 → 32 → 256. Сколько весов у пары? Какой максимальный ранг у композиции? Что изменит ReLU между слоями?</p>
+
+<details><summary>Самопроверка</summary><p>24 576 весов. Ранг матрицы композиции не выше 32. С ReLU в общем случае одной глобальной матрицы уже нет. На каждом участке с фиксированной маской локальный ранг по-прежнему не выше 32.</p></details></div>
+<label title="Занятие пройдено"><input id="d62" type="checkbox" aria-label="Готово · Контроль по рангу"><span>30 мин</span></label></article>
+</section>
+<section id="w10"><div class="eyebrow">Неделя 10 · <span class="range"></span> · MIT 18.065</div><h2>От спектра к шагу обучения</h2><p class="lead">Предсказывать поведение градиентного спуска по спектру. Вся неделя на одной функции f(x) = ½(x₁² + 20x₂²), старт x₀ = (1, 1).</p>
+<article><div class="dat"><b>Понедельник</b><time></time></div>
+<div class="task"><h3>Геометрия оптимизации</h3><p>Посмотри лекцию 21. Найди градиент, Гессиан, минимум f и нарисуй две линии уровня. Сравни шаг Ньютона с шагом вдоль отрицательного градиента. На стр. 23 реши № 5 на примере отрезка K = [0, 1].</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-21-minimizing-a-function-step-by-step/">18.065 · Лекция 21 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=23">Листок · стр. 23 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Гессиан diag(1, 20). Один шаг Ньютона с коэффициентом 1 приводит в ноль. Разные кривизны мешают получить тот же результат одним общим шагом обычного спуска.</p></details></div>
+<label title="Занятие пройдено"><input id="d63" type="checkbox" aria-label="Готово · Геометрия оптимизации"><span>90 мин</span></label></article>
+<article><div class="dat"><b>Вторник</b><time></time></div>
+<div class="task"><h3>Угадай траекторию до запуска</h3><p>Выведи формулу для координат после k шагов градиентного спуска с постоянным η. Вручную рассчитай два шага для η = 0,05 и η = 0,1. Опиши граничный случай.</p>
+
+<details><summary>Самопроверка</summary><p>Координаты равны (1 − η)ᵏ и (1 − 20η)ᵏ. При 0,05 вторая сразу зануляется. При 0,1 она бесконечно меняет знак с постоянной амплитудой.</p></details></div>
+<label title="Занятие пройдено"><input id="d64" type="checkbox" aria-label="Готово · Угадай траекторию до запуска"><span>90 мин</span></label></article>
+<article class="rest"><div class="dat"><b>Среда</b><time></time></div><div>Выходной</div></article>
+<article><div class="dat"><b>Четверг</b><time></time></div>
+<div class="task"><h3>Спуск для метода наименьших квадратов</h3><p>Посмотри лекцию 22. Реши № 6 на стр. 24. Подставь A = diag(1, √20), b = 0. Выведи условие сходимости из собственных чисел I − ηAᵀA.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-22-gradient-descent-downhill-to-a-minimum/">18.065 · Лекция 22 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=24">Листок · стр. 24 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Градиент Aᵀ(Ax − b). Для данной A сходимость из любой точки требует 0 &lt; η &lt; 2/20. Для устойчивого шага важна максимальная кривизна.</p></details></div>
+<label title="Занятие пройдено"><input id="d66" type="checkbox" aria-label="Готово · Спуск для метода наименьших квадратов"><span>90 мин</span></label></article>
+<article><div class="dat"><b>Пятница</b><time></time></div>
+<div class="task"><h3>Где начинается расходимость?</h3><p>В NumPy сделай по 50 шагов для η = 0.01, 0.05, 0.09, 0.10 и 0.11. Запиши f(x), норму градиента и координату x₂. Сопоставь результат с прогнозом вторника.</p>
+
+<details><summary>Самопроверка</summary><p>При 0,09 колебания затухают. При 0,1 значение f стремится к 10. При 0,11 модуль второй координаты растёт в 1,2 раза за шаг.</p></details></div>
+<label title="Занятие пройдено"><input id="d67" type="checkbox" aria-label="Готово · Где начинается расходимость?"><span>60 мин</span></label></article>
+<article><div class="dat"><b>Суббота</b><time></time></div>
+<div class="task"><h3>Что добавляет momentum</h3><p>Посмотри лекцию 23. Реализуй v ← βv + ∇f(x), x ← x − ηv. Начни с v = 0 и η = 0,05. Сравни β = 0, 0.5 и 0.9 за 50 шагов. Найди первое пересечение минимума по каждой оси и лучший достигнутый loss.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-23-accelerating-gradient-descent-use-momentum/">18.065 · Лекция 23 ↗</a></div>
+<details><summary>Самопроверка</summary><p>При β = 0 вернётся обычный спуск. При β > 0 вторая координата может уйти от нуля на следующем шаге из-за накопленной скорости. Сравнивай при одинаковой формуле и одном старте.</p></details></div>
+<label title="Занятие пройдено"><input id="d68" type="checkbox" aria-label="Готово · Что добавляет momentum"><span>120 мин</span></label></article>
+<article><div class="dat"><b>Воскресенье</b><time></time></div>
+<div class="task"><h3>Контроль по шагу</h3><p>Замени 20 в функции на 100. Объясни, почему η = 0,05 теперь не подходит. Если ограничить норму градиента сверху, меняется ли поведение вблизи минимума, где ограничение не срабатывает?</p>
+
+<details><summary>Самопроверка</summary><p>Область сходимости из любой точки теперь 0 &lt; η &lt; 0,02. Возле минимума неактивное ограничение ничего не меняет. Само по себе оно не исправляет слишком большой локальный шаг.</p></details></div>
+<label title="Занятие пройдено"><input id="d69" type="checkbox" aria-label="Готово · Контроль по шагу"><span>30 мин</span></label></article>
+</section>
+<section id="w11"><div class="eyebrow">Неделя 11 · <span class="range"></span> · MIT 18.065</div><h2>Линейная алгебра в нейросети</h2><p class="lead">Связать усреднение, градиенты, низкий ранг и внимание. К воскресенью у тебя будет один небольшой ноутбук с проверками MLA и Gated DeltaNet.</p>
+<article><div class="dat"><b>Понедельник</b><time></time></div>
+<div class="task"><h3>Полный градиент и SGD</h3><p>Посмотри лекцию 25, реши № 1 на стр. 27. Затем возьми две потери ½(w − 1)² и ½(w − 5)². В точке w = 2 посчитай градиент средней потери и градиенты отдельных примеров.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-25-stochastic-gradient-descent/">18.065 · Лекция 25 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=27">Листок · стр. 27 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Градиенты примеров 1 и −3. При равномерной выборке среднее −1 совпадает с градиентом средней потери. Для конкретного шага даже знак может отличаться.</p></details></div>
+<label title="Занятие пройдено"><input id="d70" type="checkbox" aria-label="Готово · Полный градиент и SGD"><span>90 мин</span></label></article>
+<article><div class="dat"><b>Вторник</b><time></time></div>
+<div class="task"><h3>Как знаменатель меняет SFT</h3><p>В диалоге A один целевой токен с loss 4, в B девять с loss 1. Вычисли среднее по всем токенам и среднее двух диалоговых средних. Найди коэффициент каждого токена в обеих суммах. Проверь на векторе из десяти чисел.</p>
+
+<details><summary>Самопроверка</summary><p>Средние равны 1,3 и 2,5. При первом подходе каждый коэффициент 1/10. При втором у A коэффициент 1/2, у каждого токена B — 1/18. Это веса в loss, фактические градиенты зависят и от модели.</p></details></div>
+<label title="Занятие пройдено"><input id="d71" type="checkbox" aria-label="Готово · Как знаменатель меняет SFT"><span>90 мин</span></label></article>
+<article class="rest"><div class="dat"><b>Среда</b><time></time></div><div>Выходной</div></article>
+<article><div class="dat"><b>Четверг</b><time></time></div>
+<div class="task"><h3>Что меняет нелинейность</h3><p>Посмотри лекцию 26, реши часть S из № 4 на стр. 28. Нарисуй f(x) = ReLU(x) − 2 ReLU(x − 1) + ReLU(x − 2). Выпиши формулы функций на четырёх участках и производные внутри них.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-26-structure-of-neural-nets-for-deep-learning/">18.065 · Лекция 26 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=28">Листок · стр. 28 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Последовательно получаются 0, x, 2 − x, 0. Угловые коэффициенты 0, 1, −1, 0. Одним линейным слоем такую функцию реализовать нельзя.</p></details></div>
+<label title="Занятие пройдено"><input id="d73" type="checkbox" aria-label="Готово · Что меняет нелинейность"><span>90 мин</span></label></article>
+<article><div class="dat"><b>Пятница</b><time></time></div>
+<div class="task"><h3>Матричный backward</h3><p>Возьми y = Wx и L = ½‖y − t‖². Через dL выведи градиенты по W и x. Для W размера 3×2 проверь результат центральными разностями или PyTorch autograd в float64. Объясни, откуда берётся транспонирование.</p>
+
+<details><summary>Самопроверка</summary><p>Обозначь g = Wx − t. Тогда ∇ₓL = Wᵀg, ∂L/∂W = gxᵀ. Для одного примера ранг градиента по W не выше 1. Для батча градиенты складываются.</p></details></div>
+<label title="Занятие пройдено"><input id="d74" type="checkbox" aria-label="Готово · Матричный backward"><span>60 мин</span></label></article>
+<article><div class="dat"><b>Суббота</b><time></time></div>
+<div class="task"><h3>Мини-проект · MLA и Gated DeltaNet</h3><p>Посмотри лекцию 27, реши № 2 на стр. 29. В ноутбуке зафиксируй seed 7. Для W размера 6×3, q длины 6 и C размера 20×3 сравни (CWᵀ)q и C(Wᵀq). Затем с S = I₂, k = (1, 0), v = (0, 1), α = 1, β = 0,5 сравни формулу 10 GDN с записью через ошибку предсказания. Добавь две проверки allclose.</p>
+<div class="refs"><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-27-backpropagation-find-partial-derivatives/">18.065 · Лекция 27 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf#page=29">Листок · стр. 29 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2405.04434#page=7">DeepSeek-V2 · §2.1.2 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2412.06464#page=4">Gated DeltaNet · формула 10 ↗</a></div>
+<details><summary>Самопроверка</summary><p>Оба пути MLA дают 20 оценок. Для GDN должно получиться S′ = S + 0,5(v − Sk)kᵀ, то есть [[0.5, 0], [0.5, 1]]. Это проверки двух тождеств на малых матрицах. Сохрани код и по одному объяснению к каждому опыту.</p></details></div>
+<label title="Занятие пройдено"><input id="d75" type="checkbox" aria-label="Готово · Мини-проект · MLA и Gated DeltaNet"><span>120 мин</span></label></article>
+<article><div class="dat"><b>Воскресенье</b><time></time></div>
+<div class="task"><h3>Финальная проверка</h3><p>Закрой конспект. Объясни за 5 минут каждую тему — ядро и образ, проектор, SVD, шаг градиентного спуска, перестановка умножений в MLA, влияние новой записи на GDN. К каждой дай формулу и пример из ноутбука или с бумаги.</p>
+
+<details><summary>Самопроверка</summary><p>Отметь темы, для которых понадобилась подсказка. Вернись к проверкам недель 1, 2, 5, 10, 3 или 7 соответственно. Для каждой слабой темы реши похожий пример с другими числами.</p></details></div>
+<label title="Занятие пройдено"><input id="d76" type="checkbox" aria-label="Готово · Финальная проверка"><span>30 мин</span></label></article>
+</section>
+
+<div class="foot"><a id="prev">← Предыдущая неделя</a><a id="next">Следующая неделя →</a></div>
+<div class="sources">Материалы MIT OpenCourseWare и Гилберта Стрэнга. План, примеры для ML и контрольные вопросы составлены отдельно. Для перехода к материалам нужен интернет.<div><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/">База 18.06SC ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/video_galleries/video-lectures/">Лекции 18.065 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/cd4c57b7e61b8ca9fdd3511a30aca052_MIT18_065S18PSets.pdf">Сборник задач ↗</a><a target="_blank" rel="noopener noreferrer" href="https://math.mit.edu/~gs/learningfromdata/lfdsols.pdf">Выборочные решения Стрэнга ↗</a></div></div>
+</main></div>
+<script>
+const weeks=[...document.querySelectorAll('section')], tabs=[...document.querySelectorAll('nav a')], checks=[...document.querySelectorAll('input[type=checkbox]')];
+const get=id=>document.getElementById(id), start=get('start'), storageKey='linear-algebra-11-weeks-v1';
+const warn=()=>get('save').textContent='Сохранение заблокировано браузером. Отметки останутся до закрытия страницы.';
+let state={};
+try{state=JSON.parse(localStorage.getItem(storageKey))||{}}catch{warn()}
+start.value=state.start||'';
+if(!start.value||!start.validity.valid){
+ const today=new Date();
+ start.valueAsNumber=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()+(8-today.getDay())%7);
+ state.start=start.value;
+ save();
+}
+checks.forEach(el=>{el.checked=!!state[el.id]; el.onchange=()=>{state[el.id]=el.checked; save(); count()}});
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{warn()}}
+function count(){
+ const n=checks.filter(el=>el.checked).length;
+ document.querySelector('progress').value=n;
+ document.querySelector('.counter').textContent=n+' из '+checks.length+' занятий';
+ weeks.forEach((s,i)=>tabs[i].querySelector('small').textContent=s.querySelectorAll(':checked').length+'/6');
+}
+function dates(){
+ const fmt=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short',timeZone:'UTC'});
+ const day=i=>new Date(start.valueAsNumber+i*86400000);
+ document.querySelectorAll('time').forEach((el,i)=>{el.dateTime=day(i).toISOString().slice(0,10);el.textContent=fmt.format(day(i))});
+ weeks.forEach((el,i)=>el.querySelector('.range').textContent=fmt.format(day(i*7))+(day(i*7).getUTCFullYear()!==day(i*7+6).getUTCFullYear()?' '+day(i*7).getUTCFullYear():'')+' – '+fmt.format(day(i*7+6))+' '+day(i*7+6).getUTCFullYear());
+}
+start.onchange=()=>{if(!start.validity.valid||!start.value){start.value=state.start;return}state.start=start.value;save();dates()};
+function show(){
+ let i=weeks.findIndex(s=>s.id===location.hash.slice(1));
+ if(i<0)i=Math.max(0,weeks.findIndex(s=>s.querySelector('input:not(:checked)')));
+ weeks.forEach((s,j)=>{
+  s.hidden=j!==i;
+  if(i===j)tabs[j].setAttribute('aria-current','page');else tabs[j].removeAttribute('aria-current');
+  tabs[j].setAttribute('aria-label','Неделя '+(j+1)+'. '+tabs[j].querySelector('span').textContent)
+ });
+ get('prev').hidden=i===0; get('prev').href='#w'+i;
+ get('next').hidden=i===weeks.length-1; get('next').href='#w'+(i+2);
+ window.scrollTo(0,0)
+}
+dates();count();show();addEventListener('hashchange',show);
+</script>
+</html>
