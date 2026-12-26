@@ -68,7 +68,7 @@ function surface(){
     }
     rows.push(`<polyline points="${points.join(" ")}"/>`);
   }
-  return `<svg class="surface" aria-hidden="true" viewBox="0 0 600 300" fill="none" stroke-width="1.1"><g stroke="#76ccae">${rows.join("")}</g><g stroke="#a2cbc0" opacity=".46" transform="translate(600) scale(-1 1)">${rows.join("")}</g></svg>`;
+  return `<svg class="surface" aria-hidden="true" viewBox="0 0 600 300" fill="none" stroke="currentColor" stroke-width="1.1"><g>${rows.join("")}</g><g opacity=".55" transform="translate(600) scale(-1 1)">${rows.join("")}</g></svg>`;
 }
 function catalog(){
   document.title="Математика для ML · 8 курсов";

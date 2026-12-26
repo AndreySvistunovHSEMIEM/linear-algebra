@@ -3,11 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Математика для ML · 8 курсов</title>
 <meta name="description" content="45 недель математики для машинного обучения. Лекции, задачи, практика в NumPy и PyTorch и самопроверка на каждый учебный день.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<button class="appearance-button" popovertarget="appearance" aria-label="Оформление" title="Оформление">
+  <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">
+    <circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M10 2a8 8 0 0 1 0 16Z"/>
+  </svg>
+  <span>Оформление</span>
+</button>
+<form id="appearance" popover aria-label="Оформление">
+  <fieldset class="modes">
+    <legend>Тема</legend>
+    <label><input type="radio" name="theme" value="light">Светлая</label>
+    <label><input type="radio" name="theme" value="dark">Тёмная</label>
+    <label><input type="radio" name="theme" value="auto" checked>Авто</label>
+  </fieldset>
+  <fieldset class="swatches">
+    <legend>Цвет акцента</legend>
+    <label title="Синий"><input type="radio" name="accent" value="blue" aria-label="Синий" checked></label>
+    <label title="Индиго"><input type="radio" name="accent" value="indigo" aria-label="Индиго"></label>
+    <label title="Фиолетовый"><input type="radio" name="accent" value="purple" aria-label="Фиолетовый"></label>
+    <label title="Розовый"><input type="radio" name="accent" value="pink" aria-label="Розовый"></label>
+    <label title="Красный"><input type="radio" name="accent" value="red" aria-label="Красный"></label>
+    <label title="Оранжевый"><input type="radio" name="accent" value="orange" aria-label="Оранжевый"></label>
+    <label title="Графитовый"><input type="radio" name="accent" value="graphite" aria-label="Графитовый"></label>
+  </fieldset>
+</form>
+<script>
+const appearance = document.getElementById("appearance");
+for (const name of ["theme", "accent"]) {
+  const group = appearance.elements[name];
+  const key = "ml-roadmap-" + name;
+  try { group.value = localStorage.getItem(key) || group.value; } catch {}
+  document.documentElement.dataset[name] = group.value;
+  for (const input of group) input.onchange = () => {
+    document.documentElement.dataset[name] = input.value;
+    try { localStorage.setItem(key, input.value); } catch {}
+  };
+}
+</script>
 <div id="app">
 <noscript>Для интерактивного расписания включи JavaScript. <a href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/">Лекции MIT по линейной алгебре</a></noscript>
 </div>
