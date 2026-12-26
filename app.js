@@ -81,6 +81,12 @@ function catalog(){
     <div class="overall"><div><span>${count} из ${nDays(weeks*6)}</span><span>${Math.round(100*count/(weeks*6))}%</span></div>
     <progress aria-label="Общий прогресс" value="${count}" max="${weeks*6}"></progress></div>
     ${current?`<a id="resume" href="${href(current,resume(current))}">${count?"Продолжить":"Начать учиться"}</a>`:"<b>Все курсы пройдены</b>"}</div>
+    <details class="study-order">
+      <summary>Как сочетать курсы</summary>
+      <p><strong>Линейная алгебра и матанализ.</strong> После 7-й недели линала пройди <a href="#calculus/w1">первые 4 недели матанализа</a>. Вернись к <a href="#w8">8-й неделе линала</a>, закончи курс и продолжи <a href="#calculus/w5">матанализ с 5-й недели</a>.</p>
+      <p><strong>Параллельно.</strong> Вместе с линалом можно начать теорию вероятностей. После неё совмещай статистику с теорией информации, а позже — оптимизацию с численными методами. Обучение с подкреплением оставь напоследок.</p>
+      <p>Если есть 8 часов в неделю, попробуй выделить 6 на основной курс и 2 на второй. Даты в календаре при этом останутся прежними.</p>
+    </details>
     <div class="grid">${courses.map((c,i)=>{
       const n=c.weeks.length,t=completed(c);
       return `<a class="course" href="#${c.id}">
